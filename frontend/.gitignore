@@ -1,0 +1,7 @@
+node_modules/
+out/
+.cache/
+*.tsbuildinfo
+
+# 外观手册走盘不走仓（根目录的规矩：蓝图性质文档不入公开仓）
+docs/glass-appearance-system.md

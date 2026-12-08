@@ -1,0 +1,252 @@
+{
+	"agentId": "agent-pianist",
+	"shells": [
+		{
+			"id": "shell-hermes",
+			"label": "Hermes",
+			"managed": true,
+			"status": "running",
+			"quota": { "usedPercent": 42, "tokensUsed": 210400, "tokensLimit": 500000, "resetsAt": "19:32" },
+			"models": [{ "id": "glm-5.4", "label": "GLM-5.4" }, { "id": "glm-5.3", "label": "GLM-5.3" }, { "id": "glm-5.3-air", "label": "GLM-5.3-Air" }]
+		},
+	{
+		"id": "shell-forge",
+		"label": "Forge",
+		"managed": true,
+		"status": "idle",
+		"quota": { "usedPercent": 17, "tokensUsed": 86500, "tokensLimit": 500000, "resetsAt": "21:05" },
+		"models": [{ "id": "glm-5.4", "label": "GLM-5.4" }, { "id": "glm-5.3", "label": "GLM-5.3" }, { "id": "glm-5.3-air", "label": "GLM-5.3-Air" }]
+	},
+	{
+		"id": "shell-opencode",
+		"label": "OpenCode",
+		"managed": false,
+		"status": "sleep",
+		"models": [{ "id": "glm-5.4", "label": "GLM-5.4" }, { "id": "glm-5.3", "label": "GLM-5.3" }]
+	},
+	{
+		"id": "shell-zcode",
+		"label": "Zcode",
+		"managed": false,
+		"status": "gateway-error",
+		"models": [{ "id": "glm-5.4", "label": "GLM-5.4" }, { "id": "glm-5.3", "label": "GLM-5.3" }]
+	}
+],
+	"workers": [
+		{
+			"id": "worker-clone-1",
+			"agentId": "agent-pianist",
+			"kind": "clone",
+			"name": "01",
+			"model": "GLM-5.3",
+			"activity": "整理行业报告 · 第2章写作推进",
+			"status": "working",
+			"shellId": "shell-hermes",
+			"progress": 0.55
+		},
+		{
+			"id": "worker-clone-2",
+			"agentId": "agent-pianist",
+			"kind": "clone",
+			"name": "02",
+			"model": "GLM-5.3",
+			"activity": "盯竞品定价页变动",
+			"status": "working",
+			"shellId": "shell-hermes",
+			"progress": null
+		},
+		{
+			"id": "worker-clone-3",
+			"agentId": "agent-pianist",
+			"kind": "clone",
+			"name": "03",
+			"model": "GLM-5.3",
+			"activity": "待命 · 等素材回传",
+			"status": "waiting",
+			"shellId": "shell-hermes",
+			"progress": null
+		},
+		{
+			"id": "worker-clone-4",
+			"agentId": "agent-pianist",
+			"kind": "clone",
+			"name": "04",
+			"model": "GLM-5.3",
+			"activity": "跑竞品价格比对脚本",
+			"status": "working",
+			"shellId": "shell-hermes",
+			"progress": 0.32
+		},
+		{
+			"id": "worker-clone-5",
+			"agentId": "agent-pianist",
+			"kind": "clone",
+			"name": "05",
+			"model": "GLM-5.3",
+			"activity": "汇总访谈要点成纪要",
+			"status": "working",
+			"shellId": "shell-hermes",
+			"progress": 0.81
+		},
+		{
+			"id": "worker-temp-1",
+			"agentId": "agent-pianist",
+			"kind": "temp",
+			"name": "06",
+			"model": "GLM-5.3-Air",
+			"activity": "抓取小红书评论样本",
+			"status": "working",
+			"shellId": "shell-hermes",
+			"parentId": "worker-clone-1",
+			"progress": 0.58
+		},
+		{
+			"id": "worker-temp-2",
+			"agentId": "agent-pianist",
+			"kind": "temp",
+			"name": "07",
+			"model": "GLM-5.3-Air",
+			"activity": "汇总访谈要点",
+			"status": "done",
+			"shellId": "shell-hermes",
+			"parentId": "worker-clone-1",
+			"progress": 1
+		},
+		{
+			"id": "worker-temp-3",
+			"agentId": "agent-pianist",
+			"kind": "temp",
+			"name": "08",
+			"model": "GLM-5.3-Air",
+			"activity": "清洗账本事件表",
+			"status": "working",
+			"shellId": "shell-hermes",
+			"parentId": "worker-clone-1",
+			"progress": 0.24
+		},
+		{
+			"id": "worker-temp-4",
+			"agentId": "agent-pianist",
+			"kind": "temp",
+			"name": "09",
+			"model": "GLM-5.3-Air",
+			"activity": "备份会话快照",
+			"status": "working",
+			"shellId": "shell-hermes",
+			"parentId": "worker-clone-2",
+			"progress": 0.12
+		},
+		{
+			"id": "worker-temp-5",
+			"agentId": "agent-pianist",
+			"kind": "temp",
+			"name": "10",
+			"model": "GLM-5.3-Air",
+			"activity": "抓取竞品评价页",
+			"status": "waiting",
+			"shellId": "shell-hermes",
+			"parentId": "worker-clone-4",
+			"progress": null
+		},
+		{
+			"id": "worker-forge-1",
+			"agentId": "agent-pianist",
+			"kind": "clone",
+			"name": "01",
+			"model": "GLM-5.4",
+			"activity": "规划已交付 · 周报模板骨架",
+			"status": "done",
+			"shellId": "shell-forge",
+			"progress": 1
+		},
+		{
+			"id": "worker-forge-2",
+			"agentId": "agent-pianist",
+			"kind": "clone",
+			"name": "02",
+			"model": "GLM-5.4",
+			"activity": "待命 · 壳待机，等唤醒后开工",
+			"status": "waiting",
+			"shellId": "shell-forge",
+			"progress": null
+		},
+		{
+			"id": "worker-zcode-1",
+			"agentId": "agent-pianist",
+			"kind": "clone",
+			"name": "01",
+			"model": "GLM-5.4",
+			"activity": "契约已读完 · 依赖图字段表已交",
+			"status": "done",
+			"shellId": "shell-zcode",
+			"progress": 1
+		},
+		{
+			"id": "worker-zcode-2",
+			"agentId": "agent-pianist",
+			"kind": "clone",
+			"name": "02",
+			"model": "GLM-5.4",
+			"activity": "网关断了 · 等重连后继续写校验器",
+			"status": "waiting",
+			"shellId": "shell-zcode",
+			"progress": null
+		}
+	],
+	"workflows": [
+		{
+			"id": "wf-report",
+			"shellId": "shell-hermes",
+			"title": "行业趋势报告 v1",
+			"startedAt": "14:20",
+			"stages": [
+				{ "id": "wf-report-retrieve", "label": "检索", "status": "done", "workerIds": ["worker-temp-2"] },
+				{ "id": "wf-report-organize", "label": "整理", "status": "active", "workerIds": ["worker-clone-1", "worker-clone-5", "worker-temp-1", "worker-temp-3"] },
+				{ "id": "wf-report-draft", "label": "起草", "status": "pending", "workerIds": ["worker-clone-3"] },
+				{ "id": "wf-report-review", "label": "审校", "status": "pending", "workerIds": [] },
+				{ "id": "wf-report-deliver", "label": "交付", "status": "pending", "workerIds": [] }
+			]
+		},
+		{
+			"id": "wf-pricing",
+			"shellId": "shell-hermes",
+			"title": "竞品价格比对",
+			"startedAt": "13:48",
+			"stages": [
+				{ "id": "wf-pricing-watch", "label": "盯盘", "status": "active", "workerIds": ["worker-clone-2", "worker-temp-4"] },
+				{ "id": "wf-pricing-compare", "label": "比对", "status": "active", "workerIds": ["worker-clone-4", "worker-temp-5"] },
+				{ "id": "wf-pricing-brief", "label": "出简报", "status": "pending", "workerIds": [] }
+			]
+		},
+		{
+			"id": "wf-scaffold",
+			"shellId": "shell-forge",
+			"title": "周报模板脚手架",
+			"startedAt": "12:05",
+			"stages": [
+				{ "id": "wf-scaffold-plan", "label": "规划", "status": "done", "workerIds": ["worker-forge-1"] },
+				{ "id": "wf-scaffold-build", "label": "施工", "status": "blocked", "workerIds": ["worker-forge-2"] },
+				{ "id": "wf-scaffold-test", "label": "自检", "status": "pending", "workerIds": [] }
+			]
+		},
+		{
+			"id": "wf-validator",
+			"shellId": "shell-zcode",
+			"title": "依赖图校验器",
+			"startedAt": "昨天 22:10",
+			"stages": [
+				{ "id": "wf-validator-read", "label": "读契约", "status": "done", "workerIds": ["worker-zcode-1"] },
+				{ "id": "wf-validator-build", "label": "施工", "status": "blocked", "workerIds": ["worker-zcode-2"] },
+				{ "id": "wf-validator-test", "label": "突变测试", "status": "pending", "workerIds": [] }
+			]
+		}
+	],
+	"todos": [
+		{ "id": "todo-1", "agentId": "agent-pianist", "content": "梳理行业报告核心观点", "status": "todo" },
+		{ "id": "todo-2", "agentId": "agent-pianist", "content": "起草回复建议稿", "status": "doing" },
+		{ "id": "todo-3", "agentId": "agent-pianist", "content": "整理本周竞品动态简报", "status": "todo" },
+		{ "id": "todo-4", "agentId": "agent-pianist", "content": "完成访谈记录清洗", "status": "done" },
+		{ "id": "todo-5", "agentId": "agent-pianist", "content": "规划下周实验清单", "status": "todo" },
+		{ "id": "todo-6", "agentId": "agent-pianist", "content": "归档 10 月账本事件", "status": "done" }
+	]
+}

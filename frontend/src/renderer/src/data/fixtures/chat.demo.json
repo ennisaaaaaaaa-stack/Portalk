@@ -1,0 +1,538 @@
+{
+  "currentUserId": "user-sweetheart",
+  "currentUserName": "甜心",
+  "currentUserAvatar": "",
+  "agents": [
+    {
+      "id": "agent-pianist",
+      "name": "Pianist",
+      "role": "研究与整理",
+      "presence": "working",
+      "activity": "正在整理行业报告",
+      "runtime": "Hermes"
+    },
+    {
+      "id": "agent-codemate",
+      "name": "CodeMate",
+      "role": "工程实现",
+      "presence": "online",
+      "activity": "等待新任务",
+      "runtime": "Forge"
+    },
+    {
+      "id": "agent-orbit",
+      "name": "Orbit",
+      "role": "项目协调",
+      "presence": "waiting",
+      "activity": "等待确认架构",
+      "runtime": "Hermes"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv-pianist",
+      "type": "direct",
+      "title": "Pianist",
+      "preview": "分析里有一半建议是能直接开工的。我把它们排成一个任务，过一下卡：",
+      "timestamp": "14:33",
+      "unread": 3,
+      "participantIds": [
+        "user-sweetheart",
+        "agent-pianist"
+      ],
+      "identity": "silicon",
+      "tags": []
+    },
+    {
+      "id": "conv-product",
+      "type": "group",
+      "title": "产品讨论组",
+      "preview": "[合并转发] Pianist 的 3 条消息",
+      "timestamp": "10:05",
+      "unread": 1,
+      "participantIds": [
+        "user-sweetheart",
+        "agent-pianist",
+        "agent-orbit"
+      ],
+      "tags": [
+        "工作"
+      ]
+    },
+    {
+      "id": "conv-codemate",
+      "type": "direct",
+      "title": "CodeMate",
+      "preview": "构建已经完成，所有检查通过。",
+      "timestamp": "09:23",
+      "unread": 0,
+      "participantIds": [
+        "user-sweetheart",
+        "agent-codemate"
+      ],
+      "identity": "silicon",
+      "tags": []
+    },
+    {
+      "id": "conv-topic-weekly",
+      "type": "topic",
+      "title": "周报整理台",
+      "preview": "主题对话已创建。",
+      "timestamp": "09:10",
+      "unread": 0,
+      "participantIds": [
+        "user-sweetheart",
+        "agent-orbit"
+      ],
+      "agentId": "agent-orbit",
+      "tags": [
+        "工作"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-1",
+      "conversationId": "conv-pianist",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "你好，有什么我可以帮你的吗？",
+      "timestamp": "14:31",
+      "deliveryStatus": "sent"
+    },
+    {
+      "id": "msg-1-voice",
+      "conversationId": "conv-pianist",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "",
+      "timestamp": "14:31",
+      "deliveryStatus": "sent",
+      "voice": {
+        "duration": 12,
+        "durationText": "0:12"
+      }
+    },
+    {
+      "id": "msg-1-voice-b",
+      "conversationId": "conv-pianist",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "",
+      "timestamp": "14:31",
+      "deliveryStatus": "sent",
+      "voice": {
+        "duration": 28,
+        "durationText": "0:28"
+      }
+    },
+    {
+      "id": "msg-2",
+      "conversationId": "conv-pianist",
+      "senderId": "user-sweetheart",
+      "senderType": "human",
+      "content": "帮我梳理一下这份行业报告的核心观点，并整理成可以继续执行的建议。",
+      "timestamp": "14:32",
+      "deliveryStatus": "sent"
+    },
+    {
+      "id": "msg-2-voice",
+      "conversationId": "conv-pianist",
+      "senderId": "user-sweetheart",
+      "senderType": "human",
+      "content": "",
+      "timestamp": "14:32",
+      "deliveryStatus": "sent",
+      "voice": {
+        "duration": 6,
+        "durationText": "0:06"
+      }
+    },
+    {
+      "id": "msg-3",
+      "conversationId": "conv-pianist",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "已经读完并完成初步分析。重点不只在结论，还包括各项建议之间的依赖关系。",
+      "timestamp": "14:33",
+      "deliveryStatus": "sent",
+      "replyTo": {
+        "id": "msg-2",
+        "content": "帮我梳理一下这份行业报告的核心观点，并整理成可以继续执行的建议。",
+        "senderType": "human"
+      },
+      "cot": {
+        "steps": [
+          "拆解报告目录，定位核心章节",
+          "提取结论与论据的对应关系",
+          "按执行优先级重排建议清单",
+          "标注建议之间的前置依赖"
+        ],
+        "seconds": 26
+      },
+      "attachment": {
+        "title": "2026 行业趋势分析 · 摘要",
+        "meta": "12 页 · 已完成分析"
+      }
+    },
+    {
+      "id": "msg-fail",
+      "conversationId": "conv-pianist",
+      "senderId": "user-sweetheart",
+      "senderType": "human",
+      "content": "这条消息发送失败了，点重试看看。",
+      "timestamp": "14:35",
+      "deliveryStatus": "failed"
+    },
+    {
+      "id": "msg-prod-hello",
+      "conversationId": "conv-product",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "产品讨论组建好了。我先把行业报告的骨架放进来，大家随时补充观点。",
+      "timestamp": "10:02",
+      "deliveryStatus": "sent"
+    },
+    {
+      "id": "msg-prod-fwd",
+      "conversationId": "conv-product",
+      "senderId": "user-sweetheart",
+      "senderType": "human",
+      "content": "[合并转发] Pianist 的 3 条消息",
+      "timestamp": "10:05",
+      "deliveryStatus": "sent",
+      "forward": {
+        "title": "Pianist",
+        "messages": [
+          {
+            "senderType": "agent",
+            "content": "你好，有什么我可以帮你的吗？",
+            "timestamp": "09:58"
+          },
+          {
+            "senderType": "human",
+            "content": "帮我梳理一下这份行业报告的核心观点，并整理成可以继续执行的建议。",
+            "timestamp": "10:01"
+          },
+          {
+            "senderType": "agent",
+            "content": "已经读完并完成初步分析。建议清单按依赖关系排好了执行顺序。",
+            "timestamp": "10:04"
+          }
+        ]
+      }
+    },
+    {
+      "id": "msg-approval-draft",
+      "conversationId": "conv-pianist",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "报告骨架已整理完毕。接下来我要把草稿写入工作目录，需要你确认：",
+      "timestamp": "14:36",
+      "deliveryStatus": "sent",
+      "approval": {
+        "id": "appr-draft",
+        "title": "写入行业报告草稿",
+        "command": "python report_draft.py --chapter 2 --out ./drafts",
+        "scope": "./drafts"
+      }
+    },
+    {
+      "id": "msg-plan-landing",
+      "conversationId": "conv-pianist",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "分析里有一半建议是能直接开工的。我把它们排成一个任务，过一下卡：",
+      "timestamp": "14:37",
+      "deliveryStatus": "sent",
+      "plan": {
+        "id": "plan-landing",
+        "title": "执行建议落地包",
+        "goal": "把报告里的建议做成能直接开工的落地清单",
+        "version": 1,
+        "shellId": "shell-hermes",
+        "plannerModel": "GLM-5.4",
+        "executorModel": "GLM-5.3",
+        "stages": [
+          {
+            "id": "s-collect",
+            "label": "汇总",
+            "workers": [
+              { "name": "01", "activity": "去重合并 23 条建议" },
+              { "name": "02", "activity": "标出互相依赖的几组" }
+            ]
+          },
+          {
+            "id": "s-assess",
+            "label": "评估",
+            "workers": [
+              { "name": "03", "activity": "逐条估工时与前置条件" },
+              { "name": "04", "activity": "挑出本周能动手的" }
+            ]
+          },
+          {
+            "id": "s-draft",
+            "label": "成文",
+            "workers": [
+              { "name": "05", "activity": "写落地清单初稿" },
+              { "name": "06", "activity": "给每条配上验收口径" }
+            ]
+          },
+          {
+            "id": "s-review",
+            "label": "复核",
+            "workers": [
+              { "name": "07", "activity": "对照报告原文核数字" },
+              { "name": "08", "activity": "通读一遍改措辞" }
+            ]
+          }
+        ],
+        "history": "同类活上次：4 阶段 · 6 分 40 秒 · 52 万 tokens",
+        "status": "pending",
+        "revisions": [
+          {
+            "notes": ["成文阶段加一只 subagent（09），专写风险与依赖"],
+            "add": [{ "stageId": "s-draft", "worker": { "name": "09", "activity": "专写风险与依赖" } }]
+          },
+          {
+            "notes": ["目标收窄到本周能动手的那几条"],
+            "goal": "把本周能动手的建议做成落地清单"
+          }
+        ]
+      }
+    },
+    {
+      "id": "msg-orch-1",
+      "conversationId": "conv-pianist",
+      "sessionId": "sess-pianist-orch",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "竞品简报这么排，过一下卡：",
+      "timestamp": "10:02",
+      "deliveryStatus": "sent",
+      "plan": {
+        "id": "plan-competitor-brief",
+        "title": "竞品价格比对",
+        "goal": "盯住三家竞品的定价页，出一份可发的简报",
+        "version": 1,
+        "shellId": "shell-hermes",
+        "plannerModel": "GLM-5.4",
+        "executorModel": "GLM-5.3",
+        "stages": [
+          {
+            "id": "s-watch",
+            "label": "盯盘",
+            "workers": [{ "name": "01", "activity": "盯竞品定价页变动" }]
+          },
+          {
+            "id": "s-compare",
+            "label": "比对",
+            "workers": [
+              { "name": "02", "activity": "跑竞品价格比对脚本" },
+              { "name": "03", "activity": "抓取竞品评价页" }
+            ]
+          },
+          {
+            "id": "s-brief",
+            "label": "出简报",
+            "workers": [{ "name": "04", "activity": "出竞品简报初稿" }]
+          }
+        ],
+        "history": "同类活上次：3 阶段 · 4 分 05 秒 · 31 万 tokens",
+        "status": "approved",
+        "resolvedAt": "10:04"
+      }
+    },
+    {
+      "id": "msg-orch-2",
+      "conversationId": "conv-pianist",
+      "sessionId": "sess-pianist-orch",
+      "senderId": "user-sweetheart",
+      "senderType": "human",
+      "content": "确认，发车。",
+      "timestamp": "10:04",
+      "deliveryStatus": "sent"
+    },
+    {
+      "id": "msg-orch-3",
+      "conversationId": "conv-pianist",
+      "sessionId": "sess-pianist-orch",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "两份任务书已发车，进度在输入坞上方的编排条里看。Forge 那份卡在施工：壳在待机，等额度窗口。",
+      "timestamp": "11:38",
+      "deliveryStatus": "sent"
+    },
+    {
+      "id": "msg-review-1",
+      "conversationId": "conv-pianist",
+      "sessionId": "sess-pianist-review",
+      "senderId": "user-sweetheart",
+      "senderType": "human",
+      "content": "帮我把上周的访谈记录过一遍，整理成复盘要点。",
+      "timestamp": "周五 09:12",
+      "deliveryStatus": "sent"
+    },
+    {
+      "id": "msg-review-2",
+      "conversationId": "conv-pianist",
+      "sessionId": "sess-pianist-review",
+      "senderId": "agent-pianist",
+      "senderType": "agent",
+      "content": "上周共 9 场访谈，三个反复出现的诉求：交付节奏、报价透明度、售后响应。\n\n\n建议下周先从报价透明度入手，这一条被提到的次数最多、也最容易先见效。",
+      "timestamp": "周五 09:14",
+      "deliveryStatus": "sent"
+    }
+  ],
+  "favorites": [
+    {
+      "id": "fav-1",
+      "title": "报告分析框架",
+      "content": "先看结论，再看论据，最后核对数据来源与口径。"
+    },
+    {
+      "id": "fav-2",
+      "title": "常用收尾语",
+      "content": "以上是本轮整理的要点，需要我继续展开任何一条都可以。"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "agentId": "agent-pianist",
+      "title": "检索资料",
+      "status": "running",
+      "progress": 0.68
+    },
+    {
+      "id": "task-2",
+      "agentId": "agent-pianist",
+      "title": "整理上下文",
+      "status": "processing",
+      "progress": 0.42
+    },
+    {
+      "id": "task-3",
+      "agentId": "agent-orbit",
+      "title": "等待任务",
+      "status": "waiting",
+      "progress": null
+    }
+  ],
+  "runtimeShells": [
+    {
+      "id": "shell-hermes",
+      "label": "Hermes",
+      "managed": true,
+      "quota": {
+        "usedPercent": 42,
+        "tokensUsed": 210400,
+        "tokensLimit": 500000,
+        "resetsAt": "19:32"
+      }
+    },
+    {
+      "id": "shell-forge",
+      "label": "Forge",
+      "managed": true,
+      "quota": {
+        "usedPercent": 17,
+        "tokensUsed": 86500,
+        "tokensLimit": 500000,
+        "resetsAt": "21:05"
+      }
+    },
+    {
+      "id": "shell-opencode",
+      "label": "OpenCode",
+      "managed": false
+    }
+  ],
+  "activeRuntimeShellId": "shell-hermes",
+  "planModels": {
+    "planner": ["GLM-5.4", "GLM-5.3"],
+    "executor": ["GLM-5.4", "GLM-5.3", "GLM-5.3-Air"]
+  },
+  "sessions": [
+    {
+      "id": "sess-pianist-main",
+      "conversationId": "conv-pianist",
+      "kind": "chat",
+      "label": "行业报告梳理",
+      "runtime": "Hermes",
+      "model": "GLM-5.3",
+      "contextLimit": 1000000,
+      "contextUsed": 236000,
+      "compactAt": 650000,
+      "cacheHitRate": 0.87,
+      "compactions": 0,
+      "startedAt": "14:31",
+      "lastActiveAt": "14:36"
+    },
+    {
+      "id": "sess-pianist-orch",
+      "conversationId": "conv-pianist",
+      "kind": "orchestration",
+      "label": "竞品简报编排",
+      "runtime": "Hermes",
+      "model": "GLM-5.4",
+      "contextLimit": 1000000,
+      "contextUsed": 412000,
+      "compactAt": 650000,
+      "cacheHitRate": 0.74,
+      "compactions": 1,
+      "startedAt": "10:02",
+      "lastActiveAt": "11:38"
+    },
+    {
+      "id": "sess-pianist-review",
+      "conversationId": "conv-pianist",
+      "kind": "chat",
+      "label": "上周复盘",
+      "runtime": "Hermes",
+      "model": "GLM-5.3",
+      "contextLimit": 1000000,
+      "contextUsed": 689000,
+      "compactAt": 650000,
+      "cacheHitRate": 0.92,
+      "compactions": 2,
+      "startedAt": "周五 09:12",
+      "lastActiveAt": "周五 18:47"
+    },
+    {
+      "id": "sess-codemate-main",
+      "conversationId": "conv-codemate",
+      "kind": "chat",
+      "label": "构建排查",
+      "runtime": "Forge",
+      "model": "GLM-5.3",
+      "contextLimit": 1000000,
+      "contextUsed": 84000,
+      "compactAt": 650000,
+      "cacheHitRate": 0.91,
+      "compactions": 0,
+      "startedAt": "09:20",
+      "lastActiveAt": "09:23"
+    },
+    {
+      "id": "sess-weekly-main",
+      "conversationId": "conv-topic-weekly",
+      "kind": "chat",
+      "label": "周报整理台",
+      "runtime": "Hermes",
+      "model": "GLM-5.4",
+      "contextLimit": 1000000,
+      "contextUsed": 152000,
+      "compactAt": 650000,
+      "cacheHitRate": 0.78,
+      "compactions": 0,
+      "startedAt": "09:10",
+      "lastActiveAt": "09:10"
+    }
+  ],
+  "activeSessionId": "sess-pianist-main",
+  "systemStatus": {
+    "label": "全部服务正常",
+    "tone": "ok"
+  }
+}

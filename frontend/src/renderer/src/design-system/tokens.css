@@ -1,0 +1,525 @@
+/* Portalk system: black field, restrained silver structure, cool-blue signals. */
+:root {
+  --orbit-ui-scale: 1;
+  --orbit-font-ui: 'STZhongsong', '华文中宋', 'Source Han Serif SC', 'Noto Serif CJK SC';
+  --orbit-font-data: 'Inter Variable', 'Arial Narrow', sans-serif;
+  --orbit-font-dot: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+  /* 展示体（拉丁大写小字）：Agency FB 冷凝方形味，缺字体回 Bahnschrift/Arial Narrow */
+  --orbit-font-display: 'Agency FB', 'AgencyFB', 'Bahnschrift', 'Arial Narrow', sans-serif;
+
+  --orbit-black: 0 0 0;
+  --orbit-ink: 8 12 16;
+  --orbit-surface: 14 20 26;
+  --orbit-surface-raised: 22 30 38;
+  --orbit-silver: 205 218 232;
+  --orbit-silver-soft: 145 162 180;
+  --orbit-white: 241 247 255;
+  /* 文字色（语义层）：默认 = white；「字体颜色」旋钮写 --orbit-copy-base（原始档），
+     解算器按背景亮度把 base 与墨色混合后写入 --orbit-copy（亮背景自动转墨字）。
+     高光/开关拇指等非文字 chrome 仍用 white——调黑文字不动玻璃高光 */
+  --orbit-copy: 241 247 255;
+  --orbit-copy-base: 241 247 255;
+  /* 次级文字（预览/元数据/占位）：自适应——暗主题银色，亮主题转深灰。
+     2026-11-15 用户报暗背景上次级字发灰看不清：基线提亮 145 162 180 → 168 184 204
+     （亮度更高、灰度更低；亮主题端由 backdropLum 解算器向墨色插值，不受影响） */
+  --orbit-copy-soft: 168 184 204;
+  /* 光罩（亮背景冰霜）：纸色冷白，亮度采样驱动墨罩↔光罩换位 */
+  --orbit-paper: 240 246 253;
+  --orbit-backdrop-lum: 0.15;
+  /* 行级暗井/输入井的自适应 tint（backdropLum 写入）：暗主题=墨井，亮主题=纸井 */
+  --orbit-veil-tint: 14 20 26;
+  --orbit-accent: 92 172 255;
+  --orbit-accent-deep: 63 126 255; /* #3F7EFF：Agent 泡边缘光场蓝（accent 偏青，此色更沉） */
+  --orbit-success: 125 210 190;
+  --orbit-warning: 235 190 112;
+  --orbit-ceramic: 208 204 198;
+  /* 警示红全局统一：Message Not Delivered 的终端深红 #A70000（甜心定值）——
+     danger / danger-deep / cinnabar 三 token 同值，改一处即全红联动 */
+  --orbit-cinnabar: 167 0 0;
+  /* 警示深红：未送达/危险操作标识的固定色（试验定案 #A70000） */
+  --orbit-danger: 167 0 0; /* 已统一到 danger-deep（全局警示红） */
+  --orbit-danger-deep: 167 0 0;
+  /* 警示红提亮档（钴蓝形态）：朱砂压在钴蓝玻璃上发闷，拒绝钮换亮珊瑚 */
+  --orbit-danger-lift: 255 132 122;
+  --orbit-chrome-hi: 246 250 255;
+  --orbit-chrome-mid: 168 184 200;
+  --orbit-chrome-lo: 26 34 42;
+  /* 水银（液柱 / 轨道环 / 字标）铬面映射里的亮银段：默认就是主银。墨字模版把主银压深给图标 / 描边用，
+     水银的亮段不能跟着变黑（backdropLum 单独写）——亮银段发黑 = lo → mid → 亮银 → hi 的映射中间塌下去一截，
+     读作金属条里的脏痕（2026-12-03 用户「金属条也有些显脏」） */
+  --orbit-chrome-silver: var(--orbit-silver);
+
+  /* 全局玻璃透明度总闸：五档全部 × 此系数——一行调全局，改 1 之外的值整体升降。
+     0.65 = 甜心校准的"通透"档：星野清晰透出、玻璃仍有存在感 */
+  --orbit-glass-master: 0.65;
+  --orbit-glass-alpha: calc(0.6 * var(--orbit-glass-master));
+  /* 玻璃B（界面组件面板）墨罩档：内容半保护——比气泡 A(0.78) 略透，实测 0.92 档行文本清晰、波纹柔化 */
+  --orbit-panel-alpha: calc(0.72 * var(--orbit-glass-master));
+  --orbit-shell-alpha: calc(0.66 * var(--orbit-glass-master));
+  --orbit-bubble-alpha: calc((0.78 - var(--orbit-slab-lift, 0)) * var(--orbit-glass-master));
+  /* 墨色填充的半透让位档（backdropLum 按实测亮度写 0→0.3）：亮背景上黑板变半透深玻璃 */
+  --orbit-slab-alpha: calc(0.72 - var(--orbit-slab-lift, 0));
+  /* 填充色相（backdropLum 按实测亮度换位）：暗=墨 8 12 16，亮=透蓝 accent-deep */
+  --orbit-slab-tint: 8 12 16;
+  --orbit-float-alpha: calc(0.86 * var(--orbit-glass-master));
+  --orbit-copy-alpha: 0.92;
+  --orbit-border-alpha: 0.28;
+  --orbit-faint-alpha: 0.08;
+  --orbit-sheen-alpha: 0.025; /* 玻璃顶部光带亮度：全组件统一（面板标准） */
+  --orbit-hover-alpha: 0.14;
+  --orbit-strong-alpha: 0.82;
+  --orbit-muted-alpha: 0.66;
+  --orbit-glow-alpha: 0.24;
+  --orbit-field-alpha: 0.2;
+  /* 玻璃弥散光唯一色板（甜心定案 9 色，用量从少到多）：
+     柠檬/薄荷最少 → 青蓝少量 → 丁香/薰衣草中等 → 紫蓝更多 → 亮蓝最多 */
+  --orbit-disperse-lemon: 245 240 159;      /* #f5f09f 最少 */
+  --orbit-disperse-mint: 239 255 207;       /* #efffcf 最少 */
+  --orbit-disperse-cyan: 142 197 217;       /* #8ec5d9 少量 */
+  --orbit-disperse-lilac: 187 142 222;      /* #bb8ede 中等 */
+  --orbit-disperse-lavender: 159 142 222;   /* #9f8ede 中等 */
+  --orbit-disperse-indigo: 108 94 215;      /* #6c5ed7 更多 */
+  --orbit-disperse-indigo-deep: 94 99 215;  /* #5e63d7 ≈ 同上 */
+  --orbit-disperse-blue: 85 130 244;        /* #5582f4 最多 */
+  --orbit-disperse-sky: 103 164 255;        /* #67a4ff ≈ 最多 */
+  /* 冰霜位移滤镜（feFlood）的光谱染色三色：玫瑰(R 通道)/金(G)/蓝(B，0.7 主导)。
+     保持出厂值不单独旋转——整条冰霜滤镜输出由 --orbit-frost-hue-rotate 统一上色
+     （避免 flood token 旋转 × 滤镜 hue-rotate 的双重旋转） */
+  --orbit-disperse-flood-r: 255 154 184;    /* #ff9ab8 玫瑰 */
+  --orbit-disperse-flood-g: 255 210 122;    /* #ffd27a 金 */
+  --orbit-disperse-flood-b: 125 157 255;    /* #7d9dff 蓝 */
+  /* 语音金属按钮（麦克风）的冰蓝环高光：固定出厂色，永不随玻璃色调旋转 */
+  --orbit-voice-btn-glint: 103 164 255;
+  /* 粒子色链（外观面板「粒子效果」专用，与玻璃色链完全解耦）：
+     星球沙粒彩点 + 思考动画迷你球，全部随粒子色相盘整体旋转（Photoshop 式全局色相） */
+  --orbit-particle-accent: 92 172 255;
+  /* 粒子密度/亮度（2026-11-15 用户提案「粒子更密更亮」）：数量倍率（0.55 基线面积密度
+     × 此值，性能帽 9800→14000）/ alpha 倍率（floor 同步 0.25→0.3）。1 / 1 = 旧档 */
+  --orbit-particle-density: 0.8;
+  --orbit-particle-bright: 1.25;
+  /* 粒子球背光垫（2026-11-15 用户提案）：显色背景里沙粒沉底——球后一团微光
+     托起轮廓。v2 改中性白微弱提亮（用户实测：加色 accent 亮背景不可见、
+     墨底盘反而压暗背景）。浓度档 0=关；思考迷你球与星球入口同享 */
+  --orbit-particle-halo: 0.3;
+  --orbit-particle-sand-shallow: 208 220 250; /* 极浅群青 */
+  --orbit-particle-sand-light: 162 192 246;   /* 浅蓝 */
+  --orbit-particle-sand-mid: 108 152 238;     /* 中蓝 */
+  --orbit-particle-sand-deep: 70 104 200;     /* 深蓝 */
+  --orbit-particle-sand-lilac: 190 174 238;   /* 淡紫 */
+  --orbit-particle-dot-sky: 103 164 255;      /* 彩点·天蓝 */
+  --orbit-particle-dot-lilac: 187 142 222;    /* 彩点·丁香 */
+  --orbit-particle-dot-lavender: 159 142 222; /* 彩点·薰衣草 */
+  --orbit-particle-dot-indigo: 108 94 215;    /* 彩点·紫蓝 */
+  --orbit-particle-dot-indigo-deep: 94 99 215;/* 彩点·深紫蓝 */
+  --orbit-particle-dot-blue: 85 130 244;      /* 彩点·亮蓝 */
+  /* 弥散光全局总闸：一行调节所有玻璃组件的边光/光场浓度 */
+  --orbit-disperse-master: 1;
+  /* 全局透明度五档（全部 × master）：细缘/柔光/远晕/断续段/圆晓核心 */
+  --orbit-disperse-alpha-rim: calc(0.1 * var(--orbit-disperse-master));
+  --orbit-disperse-alpha-soft: calc(0.065 * var(--orbit-disperse-master));
+  --orbit-disperse-alpha-far: calc(0.042 * var(--orbit-disperse-master));
+  --orbit-disperse-alpha-seg: calc(0.24 * var(--orbit-disperse-master));
+  --orbit-disperse-alpha-bloom: calc(0.26 * var(--orbit-disperse-master));
+  /* 语音点阵流光谱（甜心定案，纯蓝系，比重降序）：主色 5cacff=accent（不动）
+     → 二档蓝 549cff≈80b6ff≈80a1ff≈4e7cff → accent-deep 3f7eff（主色同族深档，复用现有 token）
+     → 浅蓝 6ea8ff → 冰蓝 9edcff → 最浅蓝 b4d4ff（原白高光位，保持蓝底色）。
+     无白无紫无粉无绿：白及 7c6bff、b16bff、cc9eff、e9ffe1 均已移除 */
+  --orbit-voice-flow-blue-a: 84 156 255;    /* #549cff */
+  --orbit-voice-flow-blue-b: 128 182 255;   /* #80b6ff */
+  --orbit-voice-flow-blue-c: 128 161 255;   /* #80a1ff */
+  --orbit-voice-flow-blue-d: 78 124 255;    /* #4e7cff */
+  --orbit-voice-flow-blue-e: 110 168 255;   /* #6ea8ff 浅蓝 */
+  --orbit-voice-flow-blue-f: 180 212 255;   /* #b4d4ff 最浅蓝（高光位） */
+  --orbit-voice-flow-icyan: 158 220 255;    /* #9edcff 冰蓝 */
+  /* 选中态（青→钴→靛细描边用）：颜色+强度分离 */
+  --orbit-focus: 126 156 255;
+  --orbit-focus-alpha: 0.55;
+  /* 冰霜模糊：表面材质与气泡两档，全局一致（frost 5px = 通透校准档，星野透过玻璃可辨） */
+  --orbit-blur-frost: 8px; /* 玻璃B 档：低模糊——背景可辨，像真背板（用户校准）*/
+  --orbit-blur-bubble: 2px;
+  --orbit-frost-sat: 1.22;
+
+  /* 窗框：宽度=顶带高度/10（等比例），圆角后续桌面端透明窗复用 */
+  --orbit-topbar-h: 6.125rem;
+  --orbit-frame-w: calc(var(--orbit-topbar-h) / 10);
+  --orbit-window-radius: 1.25rem;
+  --orbit-radius-sm: 0.55rem;
+  --orbit-radius-md: 0.85rem;
+  --orbit-radius-lg: 1.15rem;
+  --orbit-radius-round: 999rem;
+  /* 拱角面板单角大圆弧（异形）：≈面板宽 30%（弧随 rem 全局等比，比例恒定）；
+     5.2rem 按右缘等距留白（2.8rem）后的面板宽度校准 */
+  --orbit-radius-arc: 5.2rem;
+  /* 拱角面板骑缝章直径 = 粒子球可见直径之半 ×1.5（球 canvas 135s × silhouette 0.34
+     → 可见直径 91.8s px，取半 ×1.5 = 137.7s ÷16 = rem；球参数改了这里同步改） */
+  --orbit-seal-size: 4.303125rem;
+  --orbit-glass-cut: 1.4rem;
+  /* 窗口四角斜切：上角大、下角小（原始骨架轮廓） */
+  --orbit-bevel-top: 2rem;
+  --orbit-bevel-bottom: 1rem;
+
+  --orbit-space-1: 0.375rem;
+  --orbit-space-2: 0.625rem;
+  --orbit-space-3: 0.875rem;
+  --orbit-space-4: 1.125rem;
+  --orbit-space-5: 1.5rem;
+  --orbit-space-6: 2rem;
+
+  /* 全局字号：旋钮写 --orbit-font-scale（1 = 原始），五档字号统一随动 */
+  --orbit-font-scale: 1;
+  --orbit-font-xs: calc(0.74rem * var(--orbit-font-scale));
+  --orbit-font-sm: calc(0.86rem * var(--orbit-font-scale));
+  --orbit-font-md: calc(0.98rem * var(--orbit-font-scale));
+  --orbit-font-lg: calc(1.08rem * var(--orbit-font-scale));
+  --orbit-font-xl: calc(1.35rem * var(--orbit-font-scale));
+  /* ============================================================
+     字号层级语义（2026-11-15 用户定案：按层级统一，--orbit-font-scale 全局一起调）
+     五类各一档，任何文字必须落在其中一档，禁止散写 calc()/px：
+       标题类   = lg    （chat 标题/区块标题/弹窗头）
+       正文类   = md    （消息正文/审批正文/输入框/命令行）
+       次级文字 = sm    （预览/meta/标签/菜单项/模型名）
+       脚注类   = xs    （提示/空态/徽记/kbd）
+       时间戳类 = ts    （等宽数字时刻，配 --orbit-font-data 家族）
+     例外仅装饰字形（ai-tag/头像字母/瞳 glyph 等 em/固定微尺寸）
+     ============================================================ */
+  --orbit-font-ts: calc(0.8rem * var(--orbit-font-scale));
+
+  --orbit-motion-fast: 140ms;
+  --orbit-motion-base: 220ms;
+  --orbit-motion-slow: 640ms;
+
+  /* 背景系统：整图可替换——换这一行即可。当前出厂默认：夜幕流星（动态场景，2026-12-04 用户「要不试试做一个完全黑底
+     然后玻璃底下有流星一样粒子效果的动态背景？就是简单干净的那种，来替代这个灰云的默认」）：url(scene:meteors) = 不带图，
+     背景是 MeteorBackdrop 的活画布、折射玻璃拿它的画布当纹理（design-system/backdropScene），解算值登记在
+     backdropLum 的 SCENE_SAMPLES。换成图片主题就写回 url('../assets/backgrounds/xxx.png') */
+  --orbit-background-image: url(scene:meteors);
+  --orbit-background-alpha: 1;
+  /* 压暗层下线（2026-11-15 用户拍板「UI 不要叠压暗层」）：背板暗角 + 玻璃内同步暗角
+     全引用此 token，置 0 即全链路透明（层保留在代码里，要回填改这一个数） */
+  --orbit-background-dim: 0;
+
+  /* 冰霜材质（全局唯一口径）——玻璃 B：真背板模糊（backdrop-filter 纯 blur，
+     Electron 透明窗口可用性已由气泡每日验证；带 url() 引用才会静默失效=spoor 根因①）。
+     背景副本自模糊已退役（2026-11-15 A/B 实测：副本 7px 模糊在面板上几乎不可见）。
+     玻璃分型：A=对话/弹窗气泡（blur 9px + bubble-alpha，完全保护）；
+     B=界面组件面板（blur 8px + panel-alpha 墨罩，半保护）。任务浮窗 float 档就地覆盖 */
+  /* 自适应双层：墨罩（暗背景）×(1-lum) + 光罩（亮背景纸色）×lum——
+     lum 由背景图亮度采样写入（design-system/backdropLum.ts），暗主题回到纯墨罩 */
+  --glass-frost:
+    linear-gradient(165deg, rgb(var(--orbit-white) / var(--orbit-sheen-alpha)), transparent 40%),
+    /* 薄 tint：只做色调统一（自适应墨↔纸），浓度压到 0.4 档。
+     位移副本不进共享 frost（backdrop 块内嵌锐利副本 = 模糊上的清晰 = 灰蒙蒙）——
+     只挂在元素滤镜层（eye-tab 液态）或 ::after 细节层 */
+    linear-gradient(rgb(var(--orbit-veil-tint) / calc(var(--orbit-panel-alpha) * 0.4)), rgb(var(--orbit-veil-tint) / calc(var(--orbit-panel-alpha) * 0.4))),
+    /* 暗角同步层（2026-11-15）：与 app-backdrop::after 同一条椭圆暗角，fixed=视口同几何
+       ——玻璃内副本不带暗角时，边缘与外部压暗背景形成亮度台阶（用户报的五处「质感差异带」：
+       输入坞上下缘/右栏上下缘/左栏下缘全数命中）。fixed 百分比按视口解析 → 与背板逐像素连续 */
+    radial-gradient(120% 90% at 50% 0%, transparent 30%, rgb(var(--orbit-black) / var(--orbit-background-dim)) 100%) 0 0 / 100% 100% no-repeat fixed,
+    /* 位移副本 = 液态的来源：过 #orbit-glass-displace 拆色 + blur 成霜（元素滤镜层） */
+    var(--orbit-background-image) center / cover no-repeat fixed;
+
+  /* 光谱 flood 与模糊量随背景亮度自适应（backdropLum 写 scale）：
+     暗主题全量液态；亮主题 flood 收敛（screen 白洗）+ 模糊减半（保细节） */
+  --orbit-flood-scale: 1;
+  --orbit-frost-blur-scale: 1;
+  /* 钴蓝玻璃（亮背景模版，backdropLum 按实测亮度写）：折射玻璃透色的乘法色调——
+     白浪花染成色调本色、底色按同色相压深，版画纹理保留且不发灰；k=0（暗背景）恒等 */
+  --orbit-glass-tint: 255 255 255;
+  --orbit-glass-tint-k: 0;
+  /* 透镜强度系数（1 = 全力压深）：主题出厂档 / 设置面板「玻璃深浅」写，解算器乘进 glass-tint-k */
+  --orbit-glass-lens: 1;
+  /* 墨字亮色模版的奶白度：面板 / 输入坞垫白的不透明度（解算器按底图亮度加实；气泡另有两档） */
+  --orbit-ink-milk: 0.42;
+  /* 气泡的面纱实度（墨字模版，不跟面板垫白加实）：人类泡直接坐在底图上，随面板加到 0.66 就成了一块白卡片
+     （2026-12-03 用户「人类对话气泡是不是有点太不透明了」）→ 0.44：磨砂玻璃，底图的云纹透得出来；
+     Agent 泡实一档（里面的卡片 / 命令块要更干净的底） */
+  --orbit-ink-milk-own: 0.44;
+  --orbit-ink-milk-agent: 0.6;
+
+  /* 染色玻璃（2026-12-01 星染粉汐定案）：磨砂折射之上盖一层设计指定的颜色（RefractionGlass shader 内
+     source-over 混色）。乘法加深只能压暗 / 脱饱和、改不了色相（蓝天 × 玫 = 灰紫）；染色后面板色由这三枚
+     token 定、不由底图定。k = 0 关（其余主题不变）；主题预设（SettingsModal）按主题写 a / b / k */
+  --orbit-glass-stain-a: 236 128 166;
+  --orbit-glass-stain-b: 196 68 112;
+  --orbit-glass-stain-k: 0;
+
+  /* 散光保真强度（backdropLum 钴蓝形态写）：乘法加深会压平网点/星芒/细浪线等高频亮点——
+     shader 把未模糊采样里高于模糊底的正细节按此强度加回（仅深底区）；0=关 */
+  --orbit-glass-sparkle: 0;
+  /* 散光保真的采样清晰度（backdropLum 钴蓝形态写）：保真采样比玻璃自身模糊浅几个 mip 档。
+     2 = 网点级锐点（会戳破液化的糊感），越小亮点越柔、越接近暗色那种平滑的液态磨砂 */
+  --orbit-glass-sparkle-lod: 2;
+  /* 边缘色散强度（backdropLum 钴蓝形态写）：折射带里的红/青彩边按此强度加回。
+     同样大的色度差落在深钴蓝上比亮底上艳得多，默认压到三成 */
+  --orbit-glass-fringe: 0;
+  /* 折射色散档（RefractionGlass shader）：绿 +k / 蓝 +2k 个底图纹素，叠在组件自带的通道偏移上。
+     原版的 0/10/20 进了弯月面被压扁，每档不到 2px——2026-12-02 用户「色散几乎看不出有，太低调了，
+     我喜欢有一点色散」→ 30（带里每档约 8px）；2026-12-02 用户「现在色散饱和度都太高了」→ 24、
+     「色散还要再淡，感觉还是很明显」→ 6（≈ 原版默认档；雾一并归零后彩边更锐，所以压得比想象的低）；
+     2026-12-03 用户用调参浮窗定稿 → 3 */
+  --orbit-glass-disperse: 3;
+  /* 玻璃雾宽（px，RefractionGlass shader 的高斯核 σ，面板 / 输入坞 / 骑缝章 / 气泡统一；组件自带的 displace 现全 0）：
+     无颗粒口径——mip 盒边 ≥ 核间距，底图的网点 / 噪点全平、大走向留着。2026-12-02 用户给参考图「看不到颗粒感，
+     但是能看到背景图的大致走向，有模糊散光」→ 10；用户随后「其实不想要这种毛玻璃的模糊效果，但是一旦不加模糊层就会
+     失去体积感」→ 改走参考图的通透材质（大范围柔和形变 + 倒角 + 色散撑体积），雾只留抗锯齿的 1.5。0 = 纯折射；
+     2026-12-03 用户用调参浮窗定稿 → 4.7（「暗色尚可」） */
+  --orbit-glass-blur: 4.7;
+  /* 色散副本柔化（RefractionGlass shader）：绿 / 蓝比红多吸的那两截副本各多取几档 mip——亮部穿过边缘时是晕开的彩边，
+     不是三颗分开的 RGB 点。2026-12-02 用户参考图「柔和的边缘弯折」→ 0.8；0 = 不柔化；
+     2026-12-03 用户用调参浮窗定稿 → 0（锐彩边） */
+  --orbit-glass-fringe-soft: 0;
+  /* 位移量 / 场深（RefractionGlass：面板 / 输入坞 / 骑缝章）：token 非零就压过组件 prop 的 distortionScale / meniscus——
+     （七十一 / 七十二轮的调参浮窗写的就是这些，浮窗七十三轮撤了）。位移量是负数（负 = 采样外侧）。
+     2026-12-03 用户用浮窗定稿：位移 135 / 场深 46（大位移 + 较浅的场深 = 贴边一圈柔和的大弯折，中心平坦） */
+  --orbit-glass-scale: -135;
+  --orbit-glass-depth: 46;
+  /* 气泡的位移量 / 场深比（RefractionOverlay；场深 = 短边 × 比，夹在 14～60px） */
+  --orbit-glass-bubble-scale: -18;
+  --orbit-glass-bubble-depth: 0.3;
+  /* 位移场形态（RefractionGlass）：1 = 厚板（面板出厂档：竖向一律从下方取样，顶边卷自己的内部）、0 = 对称弯月面
+     （气泡那种，四边向外吸）。夜幕流星场景的面板走 0（文件末场景段） */
+  --orbit-glass-slab: 1;
+  /* 玻璃本体：加在折射结果上的一层极淡烟色（上面略亮）。0 = 关；纯黑底的场景靠它看出「有块玻璃」 */
+  --orbit-glass-lift: 0;
+  /* 边带（弯月面那圈）透色放宽 / 加饱和（RefractionGlass shader）：钴蓝形态整体 rgb *= mix(1, 深钴蓝, k) 把色散边
+     一起乘成钴蓝（2026-12-02 用户「暗色比亮色是不是更饱和一点？就这个色散」「蓝色那个底不色散」）——倒角当清玻璃：
+     边带里按 _clear 少乘、按 _sat 提色度。暗底透色 k = 0，_clear 不起作用；亮底两枚都覆写在文件末。
+     2026-12-03 用户用浮窗定稿（在暗底上调的）：_clear 0.13 在暗底不起作用、照抄；_sat 0.36 给色散彩边提色——
+     shader 按像素色度门控，灰底（星坠云漪这类蓝灰）不吃，彩色底照常 */
+  --orbit-glass-band-clear: 0.13;
+  --orbit-glass-band-sat: 0.36;
+  /* 折射画布的倒角受光（RefractionGlass 的 frame 层，ReactBits __frame 同构）：贴边一圈细亮线 + 一层柔光晕——
+     「厚玻璃的倒角在受光」，原版的立体感一半在这。暗底用白；亮底换墨（文件末 html[data-backdrop-mode='bright']） */
+  --orbit-glass-frame-rim-a: 0.04;
+  --orbit-glass-frame-glow-a: 0.13;
+  --orbit-glass-frame-rim: rgb(var(--orbit-white) / var(--orbit-glass-frame-rim-a));
+  --orbit-glass-frame-glow: rgb(var(--orbit-white) / var(--orbit-glass-frame-glow-a));
+  /* 粒子球在亮背景上的深色主粒（backdropLum 写）：背景主色向墨色压深的暗调。
+     暗背景下粒子球不取这一粒（权重 0），视觉不变 */
+  --orbit-orb-deep: 8 12 16;
+  /* 亮背景下星环「深边」的颜色与浓度（backdropLum 写颜色；浓度是档位，0 = 不描深边）：环线在
+     白网点上要有形，但只是画面里的一根细线。首版用球体主粒深色 × 2.2，用户判「太深色，要兼顾
+     整体视觉的和谐」；九宫格实拍后定档 = 与玻璃同家族的蓝。2026-11-28 用户「球体和星环都要更亮更跳」：
+     深边 0.8 → 0.75，上面压一圈冰白亮线（ParticleOrb 亮背景那一遍）——「深边 + 冰白亮芯」 */
+  --orbit-orb-ring: 8 12 16;
+  --orbit-orb-ring-alpha: 0.75;
+  /* 亮背景下星环冰白亮线的 alpha 倍率（每帧重读）：亮线 alpha = min(1, (0.18 + 基准) × 此值)。
+     2026-11-28 用户「星环要更亮更跳」；1.8 = 一圈看得清的冰白亮线，再高外侧淡线发死 */
+  --orbit-orb-ring-lit: 1.8;
+  /* 粒子球亮背景配色（backdropLum 按背景主色用 OKLCH 模板推导后写）：两档亮度带 + 类似色和声，
+     见 backdropLum.deriveOrbLitPalette。出厂值 = 星落冰河上的推导结果（彩色锚 L 0.594 / C 0.15 / H 259°），
+     解算之前的头几帧用的就是它；暗背景下粒子球不取这些色 */
+  --orbit-orb-lit-paper: 223 234 250;
+  --orbit-orb-lit-tint: 103 200 252;
+  --orbit-orb-lit-mint: 80 227 241;
+  --orbit-orb-lit-peri: 180 173 254;
+  --orbit-orb-lit-violet: 214 153 244;
+  /* 骑缝章玻璃的雾化强度（px）：面板用面板档的 8px，章只有 57px——同档会把底图的细环线糊成
+     一片纯色，液化与色散都出不来，按尺寸缩小；0 = 纯折射无雾化。随 TOKENS_REV 重读 */
+  --orbit-seal-glass-displace: 0; /* 去雾实验（2026-12-02）：原 2.5 */
+  /* 液态水银柱滚动条的管宽（rem，随根字号等比）：原生滚动条留下的 gutter 宽 = LiquidBar 画布宽，都取它。
+     0.55rem 那档被用户判「太抢眼」（2026-11-28），收到 0.45rem ≈ 5px，和骑缝章外环的管宽同一档 */
+  --orbit-liquid-bar-w: 0.45rem;
+  /* 顶带装饰线（2026-11-29 用户红笔示意：紧沿 tab 腰与底边的极纤细液态金属线）。全 rem = 随根字号等比：
+     gap 与带轮廓的间距 / top 顶边段的离顶距离 / end 左端离窗口边的间隙 / controls-gap 右端离窗口按钮的间隙 /
+     fade 两端淡出长度 / period 铬色亮带一个周期的跨度 / sheen 亮带层的不透明度（静帧，流光已退役） */
+  /* 装饰线离 tab 带的垂直距离：腰 ↔ 底边两处等距（2026-11-30 用户「得是完全一致的，都按照目前的腰间距来」）。
+     0.608rem = 此前腰的实际距离；实际值由组件按「顶点在名字左缘 + 腰平行」反解，这里是名义值
+     （对话头垂直居中 / 底边开口外扩 / 量不到名字时的回退都用它） */
+  --orbit-top-contour-gap: 0.608rem;
+  --orbit-top-contour-top: 1.25rem;
+  --orbit-top-contour-end: 3rem;
+  --orbit-top-contour-controls-gap: 1.6rem;
+  --orbit-top-contour-fade: 2.4rem;
+  --orbit-top-contour-period: 9rem;
+  /* 铬色亮带层的不透明度：静帧后压低（2026-11-30 用户「用静帧低调一些」；原 --orbit-top-contour-flow: 1.8s 流动周期随之退役） */
+  --orbit-top-contour-sheen: 0.55;
+  /* 拐角斜切边的竖向边长（2026-11-29 用户「多边形不大圆角的棱角边，角度和梯形的拐角一致」；
+     横向边长按梯形腰的斜率自动算） */
+  --orbit-top-contour-chamfer: 1.5rem;
+  /* 托底银丝的实度（1.2px 的铬色亮带压在它上面，亮带之间的暗段靠它连成一条线） */
+  --orbit-top-contour-alpha: 0.5;
+  /* 对话区文字列左缘（名字首字符 = 气泡左缘）离对话区左缘的距离。2026-11-29 用户「字母和气泡的对齐跟这个点走」——
+     「这个点」= 装饰线顶点（腰 ↔ 底边的拐点）：顶点落在名字首字符 / 气泡左缘上（也是用户第一张草图的意思）。
+     4.612rem 的来历：等距 + 顶点在名字左缘 → 带左下角 x − 顶点 x = d·(√(1+k²) − k)，d = 0.608rem、k = 64/89
+     → 顶点离对话区左缘 4.612rem（带左下角离对话区左缘 4.923rem） */
+  --orbit-chat-text-x: 4.612rem;
+  /* 装饰线腰的横向跨度：顶边那段 ↔ 底边那段的水平距离 = 梯形腰斜率（64/89）×（带高 + 线离带的距离 − 顶边离窗口顶的距离） */
+  --orbit-top-contour-waist-run: calc((64 / 89) * (5.56rem + var(--orbit-top-contour-gap) - var(--orbit-top-contour-top)));
+  /* 头像列左缘 = 文字列左缘 − 腰的横向跨度 = 装饰线左上角的垂线 = 大头像左切线（二十七轮用户画图） */
+  --orbit-chat-axis: calc(var(--orbit-chat-text-x) - var(--orbit-top-contour-waist-run));
+  /* 大头像 ↔ 名字、头像列 ↔ 气泡 的间距 = 腰的横向跨度 − 大头像宽。三条对齐规则（左上角切大头像左缘、顶点切文字列、
+     腰与带平行）把它定死：头像 52 → 3.2px，48 → 6.0px，46 → 7.4px，44 → 8.8px（46 = 0.66rem） */
+  --orbit-chat-avatar-gap: calc(var(--orbit-top-contour-waist-run) - var(--orbit-avatar-lg));
+  /* 头部大档头像：46 design-px。44 → 58（「tab 下面的头像可以尺寸大一点」）→ 52（「可以缩小一点点」）
+     → 46（二十九轮：装饰线等距后四条对齐把头像 ↔ 名字的间距定死，52 时只剩 3.2px；46 → 7.4px）。
+     对齐线不动：对话头左内边距 = 对齐线 − 头像宽，头像缩了左缘往右挪，右切线还在线上 */
+  --orbit-avatar-lg: 2.875rem;
+  /* 消息行头像档：32 design-px（原 28；2026-11-29 用户「再大一点点点，不用大太多」）。右切线仍在对齐线上，往左长 */
+  --orbit-avatar-sm: 2rem;
+  /* 装饰线（tab 底边下那条）到工作区顶面的距离 = gap −（顶栏高 − tab 带高 5.56rem）。对话头以它为上沿做垂直居中 */
+  --orbit-top-contour-lid-inset: calc(var(--orbit-top-contour-gap) - (var(--orbit-topbar-h) - 5.56rem));
+  /* 液态金属字标（LiquidLogo）的描边深浅两端，按实测亮度（0.3 → 0.6）过渡：
+     暗底 = 近墨的深色边（把字边的铬高光收进去，字读作更纤细；2026-12-02 用户「暗底要描深色边显得更纤细」），
+     亮底 = 背景同色相的深石板色（不用纯黑，用户「亮底的描边色还可以再柔」）。见 app.css .brand-logo__liquid */
+  --orbit-logo-stroke-alpha-dark: 0.7;
+  --orbit-logo-stroke-alpha: 0.75;
+  /* 字标底下的钴蓝玻璃洼（同上，只在该形态显示）：羽化到透明的一汪玻璃同色，把字标周围的网点糊开、压深。
+     0.4 / 0.9rem 那档网点几乎看不见（2026-11-28 用户「网点完全看不清，可以再透一点」）；
+     0.18 / 0.42rem = 网点清楚，只留一层很淡的安静区，字标靠贴边立形。见 app.css .brand-logo::before */
+  --orbit-logo-pool-alpha: 0.18;
+  --orbit-logo-pool-blur: 0.42rem;
+  /* 实测背景亮度（backdropLum 写，钉暗不钳）：填充物/粒子球读它——
+     钉暗的 --orbit-backdrop-lum 只管字色骨架，读它的填充物会误判自己在暗背景 */
+  --orbit-backdrop-lum-measured: 0.15;
+  /* 气泡透镜（钴蓝形态）：气泡 backdrop-filter 的亮度乘数，1 = 暗背景原样；
+     --orbit-lens-alpha = 透镜染色浓度档（人类泡，Agent 泡再叠一档 faint） */
+  --orbit-bubble-lens: 1;
+  --orbit-lens-alpha: 0.35;
+  /* 人类气泡（钴蓝形态）= 透明白玻璃（--orbit-paper）配墨字，与 Agent 泡（背景同色相深玻璃配白字）
+     从材质上分开；这里是白纱的实度档。0.78 用户嫌「还是有点太不透」→ 0.6：
+     通透感明显，墨字最差处对比度 6.4:1；再降到 0.5 底图蓝点会从字后透出（5.3:1，开始抢注意力） */
+  --orbit-bubble-own-alpha: 0.6;
+  /* 钴蓝形态裸文字字晕：时间戳/来源/表头直接坐在底图上，垫同色相深晕拉对比（中性墨晕必发灰） */
+  --orbit-text-scrim-cobalt:
+    0 0 0.2rem rgb(var(--orbit-glass-tint)), 0 0 0.6rem rgb(var(--orbit-glass-tint) / 0.9),
+    0 0.06rem 0.14rem rgb(var(--orbit-glass-tint) / 0.95);
+  --orbit-flood-r-op: 0.14;
+  --orbit-flood-g-op: 0.2;
+  --orbit-flood-b-op: 0.7;
+
+  /* 外观面板的两根色带旋钮：谱带本身是控件语义（色相全谱 / 字色明度谱），
+     字面量只允许出现在这份声明里。色相谱用 accent 的原生 S/L（100% 68%）——
+     滑条为绝对色相模型，拇指下的谱色 ≈ 旋钮套用后的实际 accent 色 */
+  --orbit-band-hue-gradient: linear-gradient(
+    to right,
+    hsl(0 100% 68%), hsl(60 100% 68%), hsl(120 100% 68%),
+    hsl(180 100% 68%), hsl(240 100% 68%), hsl(300 100% 68%), hsl(360 100% 68%)
+  );
+  --orbit-band-copy-gradient: linear-gradient(
+    to right,
+    rgb(var(--orbit-white)), rgb(var(--orbit-white) / 0.72), rgb(var(--orbit-white) / 0.44),
+    rgb(var(--orbit-white) / 0.2), rgb(0 0 0)
+  );
+  /* 饱和/明暗谱带：跟随当前玻璃色调（--orbit-accent-hue 由色调旋钮同步写入） */
+  --orbit-accent-hue: 211;
+  --orbit-band-sat-gradient: linear-gradient(
+    to right,
+    hsl(var(--orbit-accent-hue) 0% 68%), hsl(var(--orbit-accent-hue) 50% 68%), hsl(var(--orbit-accent-hue) 100% 68%)
+  );
+  --orbit-band-light-gradient: linear-gradient(
+    to right,
+    hsl(var(--orbit-accent-hue) 100% 22%), hsl(var(--orbit-accent-hue) 100% 45%),
+    hsl(var(--orbit-accent-hue) 100% 68%), hsl(var(--orbit-accent-hue) 100% 88%)
+  );
+  /* 粒子饱和谱带（同饱和带谱式，供粒子链使用） */
+  --orbit-band-psat-gradient: linear-gradient(
+    to right,
+    hsl(210 0% 68%), hsl(210 50% 68%), hsl(210 100% 68%)
+  );
+  /* 玻璃B 文字保护：柔和墨晕垫在字形下，抬亮文字对波纹背景的对比 */
+  --orbit-text-scrim: 0 0 0.08rem rgb(var(--orbit-ink) / 0.5), 0 0.06rem 0.5rem rgb(var(--orbit-ink) / 0.55);
+}
+
+/* 亮底（backdropLum 按实测亮度写 data-backdrop-mode）：折射画布的倒角受光换成墨——白描边在亮底上看不见。
+   ReactBits 同口径（light-dark()） */
+html[data-backdrop-mode='bright'] {
+  --orbit-glass-frame-rim-a: 0.15;
+  --orbit-glass-frame-glow-a: 0.1;
+  --orbit-glass-frame-rim: rgb(var(--orbit-black) / var(--orbit-glass-frame-rim-a));
+  --orbit-glass-frame-glow: rgb(var(--orbit-black) / var(--orbit-glass-frame-glow-a));
+  /* 钴蓝形态的面板整体乘成深钴蓝，色散边跟着被乘没——边带少乘一些、色度提一点，倒角读作清玻璃
+     （2026-12-02 用户「现在色散饱和度都太高了」：0.6 / 1 → 0.35 / 0.4 → 0.3 / 0.15）。
+     2026-12-03 用户「亮色看不出效果」：调参浮窗把暗底上拖出的 0.13 串到了亮底，面板成一整块平蓝 → 0.6 / 0.3
+     （0.13 与 0.6 实拍对比：0.6 的边带 / 搜索框透出背景亮纹、字仍清楚）。清玻璃带在 shader 里跟着尺寸走：窄条按短边 20%
+     （输入坞不再整条透出来）、大面板 45%（铺成从边缘向中心缓慢加深的暗角，不然是一圈亮框包着一块平的深蓝内矩形）。
+     调参浮窗七十三轮撤了，这里的值就是亮底的默认 */
+  --orbit-glass-band-clear: 0.6;
+  --orbit-glass-band-sat: 0.3;
+}
+
+/* ============================================================
+   夜幕流星（动态场景，出厂默认；2026-12-04 用户「极简、视觉友好、高级、适合日常」）的玻璃参数：
+   <html data-backdrop-scene='meteors'> 由 backdropLum 按场景键写。场景画布 1 纹素 = 1 CSS px，这段里的数值就是 CSS px
+   ============================================================ */
+html[data-backdrop-scene='meteors'] {
+  /* 雾：黑底上没有颗粒可压，只留一点点——流星隔着玻璃要看得见（4.7 那档是给带颗粒的底图去的） */
+  --orbit-glass-blur: 1.2;
+  /* 位移 / 场深：面板不沿用图片那套「大位移 + 厚板场」——2026-12-04 用户「穿过玻璃组件的时候流星的轨道就会偏转得
+     非常厉害，气泡没有这个问题」→ 面板改成气泡那种对称弯月面（厚板场竖向从外面吸，一条细流星进了矮面板被整条拽弯）：
+     位移 36px、场深 44px，流星只在贴边处被轻轻掰弯，中心笔直 */
+  --orbit-glass-scale: -36;
+  --orbit-glass-depth: 44;
+  --orbit-glass-slab: 0;
+  /* 色散：绿 +14 / 蓝 +28 px（叠在组件自带的通道偏移上）——「穿过玻璃的色散非常漂亮」（2026-12-04 用户）看的就是这档 */
+  --orbit-glass-disperse: 14;
+  --orbit-glass-bubble-scale: -36;
+  /* 玻璃本体：「不然玻璃件看起来就是纯黑」——一层烟色（上面略亮）+ 倒角受光加一档，不靠流星也看得出材质。
+     2026-12-04 QA 取样（面板中心，0～255）：0 = 0/0/0；0.03 = 4（等于看不见）；0.09 = 12～16；0.15 = 20～27
+     → 取 0.12（上沿约 23、中心 16、下沿 9）：整窗一眼读得出哪块是玻璃，又还是黑的 */
+  --orbit-glass-lift: 0.12;
+  --orbit-glass-frame-rim-a: 0.09;
+  --orbit-glass-frame-glow-a: 0.2;
+}
+
+/* ============================================================
+   晨光水纹（第二个动态场景；2026-12-04 用户「偏白底极简风格……可以用水波纹和弥散光这种元素；然后要体现玻璃组件的质感就行」）
+   的玻璃参数：<html data-backdrop-scene='ripples'> 由 backdropLum 按场景键写。字色 / 玻璃色调 / 垫白走解算器（亮底 × 无彩 →
+   墨字模版，同商务灰天那套），这里只定折射本身：
+   - 场景画布 1 纹素 = 1 CSS px（图片主题约 2 纹素 / CSS px）——同样的数值在场景里视觉上大一倍，位移照图片的观感折半
+   - 雾收小：水纹是 2px 的细线，图片那档 4.7 进了玻璃就摊没了——细线要看得见弯折和色散，「体现玻璃组件的质感」
+   ============================================================ */
+html[data-backdrop-scene='ripples'] {
+  --orbit-glass-blur: 1.4;
+  --orbit-glass-scale: -70;
+  --orbit-glass-disperse: 8;
+  --orbit-glass-bubble-scale: -22;
+  /* 压在玻璃上的墨（2026-12-04 QA 实拍）：亮底解算给输入坞的大内发光 0.24 + 倒角框三层 5% 墨，在图片主题上是
+     「厚玻璃的上亮下暗」，落在偏白场景上读作灰色金属管（用户在商务灰天上就嫌过「金属条显脏」）。偏白底上玻璃的
+     存在感交给折射——水纹线在倒角里弯折、色散——墨只留一圈细描边和一点上亮下暗的微差 */
+  /* 内发光 / 倒角框的墨跟「透明度」主闸走（2026-12-05；暗色下主闸管的就是面板的墨罩，这里让同一个旋钮对面板也有回应）：
+     0.65 出厂档 = 上面标定的 0.07 / 0.02 / 0.03；受光描边不跟 */
+  --orbit-glass-inner-a: calc(0.07 * var(--orbit-glass-master) / 0.65);
+  --orbit-glass-frame-ink-a: calc(0.02 * var(--orbit-glass-master) / 0.65);
+  --orbit-glass-frame-rim-a: 0.13;
+  --orbit-glass-frame-glow-a: calc(0.03 * var(--orbit-glass-master) / 0.65);
+  /* 蓝统一（2026-12-04 用户「全局蓝色的组件保持一些统一。现在视觉看起来蓝色不一样耶」）：这个场景里强调蓝只有一个——
+     #3F7EFF（暗色下「晶莹蓝玻璃」的那个蓝）。出厂 accent 5CACFF 偏青，落在近白底上和玻璃边光的蓝对不上、还发虚
+     → 就地指到 accent-deep。选中块 / Agent 泡 / 时钟的蓝玻璃构造在 app.css 末尾「晨光水纹 · 蓝玻璃」段 */
+  --orbit-accent: 63 126 255;
+  /* 粒子球沙粒按哪个背景亮度配（--orbit-orb-grain-lum，缺省 = 实测亮度）：2026-12-04 曾在这个底上改按暗背景配（稀、冷），
+     次日用户「粒子球可以回到之前亮色设定的版本，我发现还是得密一点亮一点才能在背景里显出来」——覆写撤掉，回到亮背景那套
+     1.8 倍的密度和亮配色；token 机制留着（ParticleOrb 认它），要按别的亮度配时在场景段写回来即可 */
+  /* 蓝玻璃的体色（2026-12-04 用户「这个蓝色还是偏浅呢 感觉没有暗色底的蓝那么沉稳深邃」）：accent-deep #3F7EFF 洗在近白底上
+     是粉彩，大面的玻璃（Agent 泡 / 选中块 / 顶栏选中格）改用这一支更沉的钻蓝；小件（图标 / 徽标 / 时钟点）仍是 accent-deep */
+  --orbit-glass-blue: 36 86 228;
+  /* 宝蓝玻璃（2026-12-04 用户「蓝色颜色感觉肉眼不一样 你看一眼 玻璃质感肉眼也不一样」「agent气泡缺少体积感」）：
+     照暗色那套的构造——体色深、边光亮，两者拉开才有厚度。体 = 上沿 → 下沿两段宝蓝（和暗色蓝光同一个 #3F7EFF 家族，
+     压深一档给纸白字留 ≥4.5:1）；边 = 更亮的宝蓝羽化光（edge 画内圈描边 / 羽化，glow 画外圈晕）。
+     Agent 泡 / 选中行 / 顶栏选中格 / 设置浮窗共用这一组，构造在 app.css 末尾「晨光水纹 · 蓝玻璃」段 */
+  --orbit-blue-glass-top: 46 96 232;
+  --orbit-blue-glass-bot: 36 82 218;
+  --orbit-blue-glass-edge: 150 198 255;
+  --orbit-blue-glass-glow: 63 126 255;
+  /* 内发光那档浅蓝（原先写死在 app.css 里）；泡内卡片 / 记录条目 / 裁剪面板的深玻璃。和上面四枚同族——色调 / 饱和 / 明暗
+     三个旋钮整套一起转（accentHue 的蓝玻璃色族，⚠ 两处同步） */
+  --orbit-blue-glass-mist: 110 168 255;
+  --orbit-blue-glass-ink: 8 20 64;
+  /* 折射 shader 里的那份蓝（Agent 泡 / 设置浮窗 / 合并转发记录浮窗的体色，由背景光乘出来；2026-12-05）：
+     近白底 × (0.215, 0.415, 0.965) ≈ (50,99,233)，纸白字对它 5.1:1。see-k = 透光增强指数——背景的线 / 光斑 / 涟漪环
+     在玻璃里显出来（1 = 关）。用户「蓝玻璃太实心啦……在保证字体清晰的前提下通透一点」：体的深浅被白字卡着降不下来，
+     通透视作「看得见玻璃后面的东西」 */
+  --orbit-blue-tint: 5 69 244;
+  /* 覆盖率 / 透光增强：解算器按设置里的「透明度」「玻璃深浅」写（backdropLum.blueGlassKnobs），这里是解算前的静态值
+     （透明度 0.65 × 深浅 0.8 的那一档） */
+  --orbit-blue-tint-k: 0.8;
+  --orbit-blue-see-k: 2.6;
+  /* 大面浮层（设置 / 合并转发记录浮窗）那一档（2026-12-05 用户「设置窗的蓝色太亮有点扎眼」）：整面铺开时同一个色比小气泡
+     更显更亮（面积效应）——体色沉一档、饱和收一档，仍是这一族宝蓝；气泡那一份不动。没写时浮层沿用上面气泡的 */
+  --orbit-blue-sheet-tint: 14 56 196;
+  --orbit-blue-sheet-tint-k: 0.8;
+  --orbit-blue-sheet-see-k: 2.8;
+  /* 纯 CSS 的那几块面（选中行 / 顶栏选中格 / 身份栏状态条）没有折射画布，体色渐变的不透明度跟着覆盖率走（解算器写） */
+  --orbit-blue-fill-a: 0.9;
+  --orbit-blue-fill-b: 0.93;
+}
